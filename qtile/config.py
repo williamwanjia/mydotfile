@@ -28,7 +28,7 @@ from typing import List  # noqa: F401
 
 #  from libqtile import bar, layout, widget
 from libqtile import bar, layout
-from libqtile.config import Click, Drag, Group, Key, KeyChord, Match, Screen
+from libqtile.config import Click, Drag, Group, Key, KeyChord, Match, Rule, Screen
 from libqtile.lazy import lazy
 from libqtile.utils import guess_terminal
 
@@ -49,9 +49,9 @@ def autostart():
 
 mod = "mod1"
 
-terminal = guess_terminal()
-
-terminal = "kitty"
+# terminal = guess_terminal()
+# terminal = "kitty"
+terminal = "terminator"
 
 keys = [
     # Switch between windows
@@ -106,7 +106,7 @@ keys = [
     Key([mod], "Tab", lazy.next_layout(), desc="Toggle between layouts"),
     Key([mod], "w", lazy.window.kill(), desc="Kill focused window"),
     Key([mod, "control"], "r", lazy.restart(), desc="Restart Qtile"),
-    Key([mod, "control"], "q", lazy.shutdown(), desc="Shutdown Qtile"),
+    Key([mod, "shift"], "q", lazy.shutdown(), desc="Shutdown Qtile"),
     #  Key([mod], "r", lazy.spawncmd(),
     #      desc="Spawn a command using a prompt widget"),
     Key([mod], "x", lazy.spawn("rofi -show combi"), desc="Start rofi"),
@@ -120,8 +120,21 @@ keys = [
             Key([], "l", lazy.spawn("lock.sh"), desc="Lock screen"),
             Key([], "v", lazy.spawn("kitty alsamixer"), desc="Launch alsamixer"),
             Key([], "j", lazy.next_screen(), desc="Switch to next screen"),
+            Key([], "k", lazy.to_screen(0), desc="Switch to next screen"),
+            Key([], "0", lazy.to_screen(0), desc="Switch to screen 0"),
+            Key([], "1", lazy.to_screen(1), desc="Switch to screen 1"),
+            Key([], "2", lazy.to_screen(2), desc="Switch to screen 2"),
             Key([], "a", lazy.spawn("autorandr -c"), desc="Auto switch display"),
+            Key(
+                [],
+                "s",
+                lazy.spawn("autorandr -l laptop"),
+                desc="Switch to laptop display",
+            ),
             Key([], "f", lazy.spawn("kitty spf"), desc="Launch spf"),
+            Key([], "y", lazy.spawn("kitty yazi"), desc="Launch yazi"),
+            Key([], "t", lazy.spawn("sudo hwclock --hctosys"), desc="Sync time"),
+            Key([], "p", lazy.spawn("flameshot gui"), desc="For screenshot"),
         ],
     ),
 ]
@@ -198,8 +211,8 @@ pre_fc = None
 
 powerline = {
     "decorations": [
-        # PowerLineDecoration(path="rounded_right")
-        PowerLineDecoration(path="arrow_right")
+        PowerLineDecoration(path="rounded_right")
+        # PowerLineDecoration(path="arrow_right")
     ]
 }
 
@@ -249,9 +262,10 @@ screens = [
                 widget.CPUGraph(
                     background=colors[5],
                     border_width=0,
-                    samples=30,
+                    samples=15,
                     graph_color="8E8B8A",
                     fill_color="8E8B8A",
+                    update_interval=2.0,
                     **powerline
                 ),
                 widget.TextBox("Mem", background=colors[5], **powerline),
@@ -261,6 +275,7 @@ screens = [
                     samples=30,
                     graph_color="8E8B8A",
                     fill_color="8E8B8A",
+                    update_interval=2.0,
                     **powerline
                 ),
                 #  left_arrow(colors[0], colors[5]),
@@ -304,7 +319,9 @@ mouse = [
 ]
 
 dgroups_key_binder = None
-dgroups_app_rules = []  # type: List
+dgroups_app_rules = [
+    Rule(match=Match(wm_class="iridescence_viewer"), group="8"),
+]  # type: List
 follow_mouse_focus = True
 bring_front_click = False
 cursor_warp = False
@@ -322,6 +339,9 @@ floating_layout = layout.Floating(
         Match(wm_class="dev_gui.py"),  #
         Match(wm_class="dev_gui"),  #
         Match(wm_class="matplotlib"),  #
+        Match(wm_class="kazam"),  #
+        Match(wm_class="fortitray"),  #
+        Match(wm_class="zoom"),  #
     ]
 )
 auto_fullscreen = True

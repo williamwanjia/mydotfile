@@ -7,6 +7,12 @@ return {
     dependencies = { 'nvim-lua/plenary.nvim' },
     config = function()
       require("telescope").setup({
+        defaults = {
+          preview = {
+            -- nvim-treesitter's main branch removed the legacy parsers.ft_to_lang API.
+            treesitter = false,
+          },
+        },
         extensions = {
           ['ui-select'] = {
             require("telescope.themes").get_dropdown {

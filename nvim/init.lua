@@ -19,6 +19,9 @@ require("config.keymaps")
 
 require("config.options")
 
-vim.cmd.colorscheme "tokyonight"
+-- vim.cmd.colorscheme "catppuccin-nvim"
+vim.cmd.colorscheme "tokyonight-moon"
 
 require('gitsigns').setup()
+
+require("config.highlights")

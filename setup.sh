@@ -45,7 +45,7 @@ install_apt_packages() {
         xcompmgr libiw-dev terminator guake zsh autojump \
         fcitx5 fcitx5-config-qt fcitx5-frontend-qt5 fcitx5-chinese-addons \
         kde-config-fcitx5 blueman libfuse2 ffmpeg pkg-config autoconf \
-        automake gcc g++ 
+        automake gcc g++ xclip
 
     git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
     ~/.fzf/install

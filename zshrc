@@ -110,9 +110,11 @@ bindkey '`' autosuggest-accept
 
 # Custom Aliases
 basedocker() {
-    j docker &&
-    docker compose run --rm drone_dev tmux
+    z drone lib docker &&
+    docker compose run --rm drone_dev_jazzy tmux
 }
+
+alias slam_cp="rsync -ap --exclude 'data' --exclude 'result' --exclude '*.log' --exclude '*.html' --exclude '*.zip' "
 
 
 ## Starship prompt
@@ -129,12 +131,12 @@ autoload -U compinit && compinit -u
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-source /opt/ros/humble/setup.zsh
+source /opt/ros/jazzy/setup.zsh
 source /home/jia.wan/ros2_ws/install/setup.zsh
 
 # path for python
-SUNDAEPATH=/home/jia.wan/Documents/02_FlandersMake/01_Project/91_Lib/drone_lib_ros2/SUNDAE
-OASEPATH=/home/jia.wan/Documents/02_FlandersMake/01_Project/91_Lib/drone_lib_ros2/SUNDAE/oase_binary/dev/linux-x64/python/3.10
+# SUNDAEPATH=/home/jia.wan/Documents/02_FlandersMake/01_Project/91_Lib/drone_lib_ros2/SUNDAE
+OASEPATH=/home/jia.wan/Documents/02_FlandersMake/01_Project/91_Lib/drone_lib_ros2/SUNDAE/oase_binary/dev/linux-x64/python/3.12
 # SLAMPATH=/home/jia.wan/Documents/02_FlandersMake/01_Project/91_Lib/alarmm/SLAMTest2/src/
 
 export PYTHONPATH=$SUNDAEPATH:$OASEPATH:$PYTHONPATH
@@ -147,8 +149,27 @@ export PATH="$HOME/.local/share/nvim/mason/bin:$PATH"
 
 export PATH="$HOME/.fzf/bin:$PATH"
 
+export PATH=$PATH:/usr/local/go/bin
+
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 eval "$(zoxide init zsh)"
+
+alias pinta="flatpak run com.github.PintaProject.Pinta"
+
+alias zshrc="nvim ~/.zshrc"
+
+alias cpwd="pwd | xclip -selection clipboard"
+
+getreport() {
+    scp vitroserver:/mnt/disk2/Projects/ALARMM/Proj_ALARMM_SLAMTest/Env_Lommel_AMR/Traj_$1/report_Lommel_AMR_$1.html ./ && google-chrome report_Lommel_AMR_$1.html
+}
+
+# opencode
+export PATH=/home/jia.wan/.opencode/bin:$PATH
+
+# >>> Codex installer >>>
+export PATH="/home/jia.wan/.local/bin:$PATH"
+# <<< Codex installer <<<
